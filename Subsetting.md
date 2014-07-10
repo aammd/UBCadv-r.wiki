@@ -43,3 +43,17 @@ mtcars[mtcars$cyl %in% c(4, 6), ]
 **Andrew:**
 
 Because `NA` is a logical vector, and therefore is recycled to the length of `x` (i.e. 5)
+
+### What does `upper.tri()` return? How does subsetting a matrix with it work? Do we need any additional subsetting rules to describe its behaviour?
+
+**Alathea:**
+
+It returns `TRUE` in the upper triangle of the matrix so subsetting with it returns the values in the upper triangle, column by column.
+
+**Andrew:**
+
+`upper.tri()` makes a logical matrix of class `logical`, which is used to subset `x` (same size and dimensions. We don't need new subsetting rules because matrices are vectors!
+
+**Jenny:**
+
+`upper.tri()` "returns a matrix of logicals the same size of a given matrix with entries `TRUE` in the lower or upper triangle." By indexing `x` with the return value of `x[upper.tri(x)]`, we're actually seeing vector-style indexing. The matrix of logicals doesn't really stay a matrix but becomes an atomic logical vector. That is then used to index the matrix contents, also as an atomic logical vector. Which explains why the return value is an atomic vector.
