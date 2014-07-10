@@ -113,3 +113,17 @@ andrew_diag <- function(mat){
 
   }
 ```
+
+### What does `df[is.na(df)] <- 0` do? How does it work?
+
+**Jenny:**
+
+`df[is.na(df)] <- 0` replaces `NA`s in the data frame `df` with `0`'s, element-wise. `is.na(df)` returns a logical matrix, of same dimensions as `df`, with `TRUE`s for non-missing data and `FALSE`s for missing data. Then indexing df itself by this isolates the missing bits and replaces them with `0`.
+
+**Andrew:**
+
+uses vector notation to subset a dataframe, as if it were a matrix, and replaces all `NA` values with `0`
+
+**Alathea:**
+
+It sets `NA` values to `0` by selecting those values (`is.na` generates a data frame with `TRUE` or `FALSE` depending on whether the condition is satisfied)
