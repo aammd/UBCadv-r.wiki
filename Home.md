@@ -15,4 +15,6 @@ You can use the buttons at the top of the edit window to format your writing.  A
 * Bold is wrapped in double asterisks: `**bold text here**` = **bold text here**
 * Italics are wrapped in single asterisks: `*italic text here*` = *italic text here*
 * Links are created by wrapping the text in square brackets followed by the URL in parentheses: `[Click here](http://www.virusimplementer.com)`
-* Inline code is designated with backwards apostrophes (the one on the top left of your keyboard, under the `~`): ` &#96;Code&#96; `
+* Inline code is designated with backwards apostrophes (the one on the top left of your keyboard, under the `~`): `` `library(magrittr)` ``
+* You can create a horizontal line with three asterisks: `***`
+* And a bulleted list just by prefixing each item in your list with one asterisk: `* item 1 ; * item 2`
