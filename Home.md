@@ -1,6 +1,15 @@
 # Welcome to the UBCadv-r wiki!
 
-The wiki is an easy way for people to share exercises, ask questions, and make comments.  The pages are edited via Github in Markdown format.  All you have to do is click "Edit" to edit the page.
+The wiki is an easy way for people to share exercises, ask questions, and make comments.  The pages are edited via Github in Markdown format.  All you have to do is click "Edit" in the top right of this page to edit the page.
+
+### The Chapters
 
 1. [Data Structures](https://github.com/aammd/UBCadv-r/wiki/Data-Structures)
 2. [Subsetting] (https://github.com/aammd/UBCadv-r/wiki/Subsetting)
+
+### Writing in Markdown
+
+You can use the buttons at the top of the edit window to format your writing.  Alternatively, you can use the Markdown syntax directly.
+
+* Headings are prefixed with one or more `#` symbols.  The more `#` you add, the smaller the heading.
+* 
