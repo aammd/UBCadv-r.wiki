@@ -34,6 +34,18 @@ Although `is.vector()`'s suggests it would test if an object is a vector, it doe
 
 ### Why do you need to use `unlist()` to convert a list to an atomic vector? Why doesn’t `as.vector()` work?
 
+**Alathea:**
+
+Lists are also vectors so `as.vector` will not coerce to an atomic vector, just leave as a list
+
+**Jenny:**
+
+`as.vector()` won't work because I think lists are already vectors, just not atomic vectors. I know I can create a list using `vector(mode = "list")`, which is why I think applying `as.vector()` to a list object won't actually convert it.
+
+**Susannah:**
+
+`as.vector` simply removes attributes, while `unlist` simplifies the list structure.
+
 ### Why is `1 == "1"` true? Why is `-1 < FALSE` true? Why is `"one" < 2` false?
 
 ### Why is the default missing value, `NA`, a logical vector? What’s special about logical vectors? (Hint: think about `c(FALSE, NA_character_)`.)
