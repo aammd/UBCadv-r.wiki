@@ -1,6 +1,6 @@
 # Welcome to the UBCadv-r wiki!
 
-The wiki is an easy way for people to share exercises, ask questions, and make comments.  The pages are edited via Github in Markdown format.  All you have to do is click "Edit" in the top right of this page to edit the page.
+The wiki is an easy way for people to share exercises, ask questions, and make comments.  The pages are edited via Github in Markdown format.  All you have to do is click "Edit" in the top right of this page to edit the page.  Contributing to the wiki does not involve fooling with RStudio, terminal windows, or fetching & merging so it is an especially good way to contribute if you don't want to do those aforementioned things.
 
 ***
 
