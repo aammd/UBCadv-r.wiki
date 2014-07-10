@@ -2,10 +2,14 @@
 
 The wiki is an easy way for people to share exercises, ask questions, and make comments.  The pages are edited via Github in Markdown format.  All you have to do is click "Edit" in the top right of this page to edit the page.
 
+***
+
 ### The Chapters
 
 1. [Data Structures](https://github.com/aammd/UBCadv-r/wiki/Data-Structures)
 2. [Subsetting] (https://github.com/aammd/UBCadv-r/wiki/Subsetting)
+
+***
 
 ### Writing in Markdown
 
@@ -14,7 +18,9 @@ You can use the buttons at the top of the edit window to format your writing.  A
 * Headings are prefixed with one or more `#` symbols.  The more `#` you add, the smaller the heading. e.g. `# Heading 1`, `## Heading 2`, etc.
 * Bold is wrapped in double asterisks: `**bold text here**` = **bold text here**
 * Italics are wrapped in single asterisks: `*italic text here*` = *italic text here*
-* Links are created by wrapping the text in square brackets followed by the URL in parentheses: `[Click here](http://www.virusimplementer.com)`
+* Links are created by wrapping the text in square brackets followed by the URL in parentheses: `[Click here](http://www.virusreleaser.com)`
 * Inline code is designated with backwards apostrophes (the one on the top left of your keyboard, under the `~`): `` `library(magrittr)` ``
 * You can create a horizontal line with three asterisks: `***`
 * And a bulleted list just by prefixing each item in your list with one asterisk: `* item 1 ; * item 2`
+* A numbered list is create by prefixing the items with any number: `1. item 1 ; 2. item 2` or `1. item 1 ; 1. item 2`.  The numbers will automatically be put in the correct sequence, but sometimes markdown can't figure out that you are still creating a list if there are too many carriage returns or code chunks between list items.  In that case, your numbering will just be screwed up no matter what.
+* And more about this can be found [here](https://guides.github.com/features/mastering-markdown/)
