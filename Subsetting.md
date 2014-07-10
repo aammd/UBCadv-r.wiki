@@ -71,3 +71,45 @@ Don't forget data frames are lists, not matrices. Since there's no guarantee tha
 **Alathea:**
 
 Cuz you didn't tell it which columns to select.
+
+### Implement your own function that extracts the diagonal entries from a matrix (it should behave like `diag(x)` where `x` is a matrix).
+
+**Jenny:**
+
+```{r}
+jFun <- function(x) {
+  stopifnot(is.matrix(x), nrow(x) == ncol(x))
+  n <- nrow(x)
+  return(x[matrix(seq_len(n), nrow = n, ncol = 2)])
+}
+```
+
+**Alathea:**
+
+```{r}
+get_diag <- function(input_matrix)
+{
+  n <- min(dim(input_matrix))
+  select <- vector()
+  for(i in 1:n){
+    select[i] <- input_matrix[i,i]
+  }
+  return(select)
+}
+```
+
+**Andrew:**
+
+```{r}
+andrew_diag <- function(mat){
+  require(dplyr)
+  require(magrittr)
+
+  mat %>%
+    ncol %>%
+    seq_len %>%
+    l(x -> cbind(x,x)) %>%
+    mat[.]
+
+  }
+```
