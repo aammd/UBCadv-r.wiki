@@ -220,11 +220,13 @@ jMat[sample(nrow(jMat) - m + 1, size = 1) + (0:(m - 1)), ]
 **Alathea:**
 
 ```{r}
+# sample m rows 
 sample_rows <- function(input_df, sample_size)
 {
   input_df[sample(nrow(input_df), sample_size, replace = TRUE), ]
 }
 
+# sample a random number of contiguous rows
 sample_contig_rows <- function(input_df)
 {
   (row_nums <- sample(nrow(input_df), 2))
@@ -255,6 +257,18 @@ sample_contig_rows_2 <- function(input_df, sample_size)
 
 **Alathea:**
 
+```{r}
+df3a[ ,order(names(df3a))])
+```
+
 **Andrew:**
 
+```{r}
+mtcars[order(names(mtcars))]
+```
+
 **Jenny:**
+
+```{r}
+jMat[order(names(jMat))]
+```
