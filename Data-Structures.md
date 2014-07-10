@@ -2,7 +2,25 @@
 
 ### What are the six types of atomic vector? How does a list differ from an atomic vector?
 
+**Susannah:**
+
+Integer, character, raw, double, logical, complex are the 6 types of atomic vectors. Lists are recursive, but atomic vectors are flat.
+
 ### What makes `is.vector()` and `is.numeric()` fundamentally different to `is.list()` and `is.character()`?
+
+**Susannah:**
+
+`is.vector` and `is.numeric` are general tests, not specific tests for types. `is.list` and `is.character` test for exact types. 
+
+**Jenny:**
+
+Although `is.vector()`'s suggests it would test if an object is a vector, it does not. It seems to test more whether it is just a vector -- of the most basic kind. It tests if "the object is a vector with no attributes apart from names". `is.atomic()` is more suitable for testing if an object is a vector. `is.list()` tests whether an object is truly a list. `is.numeric()` tests for "numberliness" and will return `TRUE` for integer or double atomic vectors. This is different from `is.character()` which is testing for one of the basic types.*
+
+**Andrew:**
+
+`is.vector` returs `TRUE` for any vector of any type that doesn't have attributes besides names. either atomic or list.
+
+`is.numeric`, similarly, is `TRUE` for either integer or double vectors, but not for lists.
 
 ### Test your knowledge of vector coercion rules by predicting the output of the following uses of `c()`:
 
