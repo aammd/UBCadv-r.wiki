@@ -57,3 +57,17 @@ It returns `TRUE` in the upper triangle of the matrix so subsetting with it retu
 **Jenny:**
 
 `upper.tri()` "returns a matrix of logicals the same size of a given matrix with entries `TRUE` in the lower or upper triangle." By indexing `x` with the return value of `x[upper.tri(x)]`, we're actually seeing vector-style indexing. The matrix of logicals doesn't really stay a matrix but becomes an atomic logical vector. That is then used to index the matrix contents, also as an atomic logical vector. Which explains why the return value is an atomic vector.
+
+### Why does `mtcars[1:20]` return a error? How does it differ from the similar `mtcars[1:20, ]`?
+
+**Andrew:**
+
+Because there are 11, not 20, columns in `mtcars` and this code is asking for the first 20 columns using vector notation. `mtcars[1:20,]` asks for the first 20 rows, which is no problem because there are 30.
+
+**Jenny:**
+
+Don't forget data frames are lists, not matrices. Since there's no guarantee that the contituent variables have the same type, data frames can't go into "vector mode" and therefore you can't index them vector style. You must index in a 2D, e.g. `mtcars[1:20, ]`, or list style.
+
+**Alathea:**
+
+Cuz you didn't tell it which columns to select.
