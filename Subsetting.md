@@ -127,3 +127,82 @@ uses vector notation to subset a dataframe, as if it were a matrix, and replaces
 **Alathea:**
 
 It sets `NA` values to `0` by selecting those values (`is.na` generates a data frame with `TRUE` or `FALSE` depending on whether the condition is satisfied)
+
+### Given a linear model, e.g. `mod <- lm(mpg ~ wt, data = mtcars)`, extract the residual degrees of freedom. Extract the R squared from the model summary (`summary(mod)`)
+
+**Andrew:**
+
+```{r}
+summary(mod)[[c("fstatistic", "dendf")]]
+
+## here is a little randomization test:
+replicate(n = 20,{data.frame(x = runif(n = 20,10,20)) %>%
+                    mutate(y = x * 2 + rnorm(20)) %>%
+                    lm(y ~ x, data = .)
+},simplify = FALSE
+) %>% 
+  lapply(summary) %>%
+  sapply("[[",i = c("fstatistic", "value"))
+```
+
+**Jenny:**
+
+```{r}
+str(mod, max.level = 1, give.attr = FALSE)
+mod$df.residual
+```
+
+**Alathea:**
+
+```{r}
+(df_mod <- mod[["df.residual"]])
+```
+
+### How would you randomly permute the columns of a data frame? (This is an important technique in random forests). Can you simultaneously permute the rows and columns in one step?
+
+**Jenny:**
+
+```{r}
+## permute the columns of jMat
+jMat[sample(length(jMat))]
+
+## permute rows and columns in one step
+jMat[sample(length(jMat))][sample(nrow(jMat)), ]
+```
+
+**Andrew:**
+
+```{r}
+df[sample(ncol(df))]
+
+df[,sample(ncol(df))]
+
+df[sample(nrow(df)),sample(ncol(df))]
+```
+
+**Alathea:**
+
+```{r}
+# randomly permute the columns
+df[ , sample(ncol(df), ncol(df))]
+
+# randomize columns and rows simultaneously
+# although I doubt this is really happening simultaneously
+df[sample(nrow(df), nrow(df)), sample(ncol(df), ncol(df))]
+```
+
+### How would you select a random sample of `m` rows from a data frame? What if the sample had to be contiguous (i.e. with an initial row, a final row, and every row in between)?
+
+**Andrew:**
+
+**Jenny:**
+
+**Alathea:**
+
+### How could you put the columns in a data frame in alphabetical order?
+
+**Alathea:**
+
+**Andrew:**
+
+**Jenny:**
