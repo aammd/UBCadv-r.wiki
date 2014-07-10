@@ -14,3 +14,5 @@ You can use the buttons at the top of the edit window to format your writing.  A
 * Headings are prefixed with one or more `#` symbols.  The more `#` you add, the smaller the heading. e.g. `# Heading 1`, `## Heading 2`, etc.
 * Bold is wrapped in double asterisks: `**bold text here**` = **bold text here**
 * Italics are wrapped in single asterisks: `*italic text here*` = *italic text here*
+* Links are created by wrapping the text in square brackets followed by the URL in parentheses: `[Click here](http://www.virusimplementer.com)`
+*
