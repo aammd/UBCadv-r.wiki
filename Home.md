@@ -11,6 +11,6 @@ The wiki is an easy way for people to share exercises, ask questions, and make c
 
 You can use the buttons at the top of the edit window to format your writing.  Alternatively, you can use the Markdown syntax directly.
 
-* Headings are prefixed with one or more `#` symbols.  The more `#` you add, the smaller the heading.
-* Bold is wrapped in double asterisks: `**bold text here**`
-* Italics are wrapped in single asterisks: `*italic text here*`
+* Headings are prefixed with one or more `#` symbols.  The more `#` you add, the smaller the heading. e.g. `# Heading 1`, `## Heading 2`, etc.
+* Bold is wrapped in double asterisks: `**bold text here**` = **bold text here**
+* Italics are wrapped in single asterisks: `*italic text here*` = *italic text here*
