@@ -195,9 +195,61 @@ df[sample(nrow(df), nrow(df)), sample(ncol(df), ncol(df))]
 
 **Andrew:**
 
+```{r}
+contin_samp <- function(df,m){
+  df %>% 
+    nrow %>% 
+    subtract(m) %>% 
+    sample(1) %>%
+    add(seq_len(m)) %>% 
+    df[.,]
+  }
+```
+
 **Jenny:**
 
+```{r}
+## unconstrained sample of `m` rows
+m <- 2
+jMat[sample(nrow(jMat), size = m), ]
+
+## sample a clump of `m` rows
+jMat[sample(nrow(jMat) - m + 1, size = 1) + (0:(m - 1)), ]
+```
+
 **Alathea:**
+
+```{r}
+sample_rows <- function(input_df, sample_size)
+{
+  input_df[sample(nrow(input_df), sample_size, replace = TRUE), ]
+}
+
+sample_contig_rows <- function(input_df)
+{
+  (row_nums <- sample(nrow(input_df), 2))
+  input_df[min(row_nums):max(row_nums), ]
+}
+
+# if you want a set number of rows:
+sample_contig_rows_2 <- function(input_df, sample_size)
+{
+  # check that the sample size is smaller than the number of rows
+  if(sample_size > nrow(input_df)){
+    warning("Sample size too large.  Selecting all rows starting from a random index.")
+    return(sample_contig_rows(input_df))
+  }
+  else if(sample_size == nrow(input_df)){
+    warning("You just selected the entire data frame!")
+    return(input_df)
+  }
+  else{
+    row_max <- nrow(input_df) - sample_size + 1
+    first_row <- sample(1:row_max, 1)
+    return(input_df[first_row:(first_row + sample_size - 1), ])
+  }
+}
+```
 
 ### How could you put the columns in a data frame in alphabetical order?
 
