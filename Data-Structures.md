@@ -92,7 +92,17 @@ structure(1:5, comment = "my attribute")
 
 Apparently a comment attribute is a "thing" that has been anticipated in R; I guess we are expected to use it to annotate data frames and model fits. Who knew? Anyway, according to the help, 
 
-> contrary to other attributes, the comment is not printed (by `print` or `print.default`).
+> Contrary to other attributes, the comment is not printed (by `print` or `print.default`)
+
+**Susannah:**
+
+Choosing attribute tags that are not comment print fine. `comment` is a special case that is not printed.
+
+**Alathea:**
+
+from the help:
+
+> These functions set and query a comment attribute for any R objects. This is typically useful for data.frames or model fits. Contrary to other attributes, the comment is not printed (by `print` or `print.default`).
 
 ***
 
