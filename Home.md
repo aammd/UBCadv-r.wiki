@@ -6,9 +6,9 @@ The wiki is an easy way for people to share exercises, ask questions, and make c
 
 ### The Chapters
 
-1. [Data Structures](https://github.com/aammd/UBCadv-r/wiki/Data-Structures)
-2. [Subsetting](https://github.com/aammd/UBCadv-r/wiki/Subsetting)
-3. [Functions](https://github.com/aammd/UBCadv-r/wiki/Functions)
+1. [Data Structures](https://github.com/aammd/UBCadv-r/wiki/01:-Data-Structures)
+2. [Subsetting](https://github.com/aammd/UBCadv-r/wiki/02:-Subsetting)
+3. [Functions](https://github.com/aammd/UBCadv-r/wiki/03:-Functions)
 
 ***
 
