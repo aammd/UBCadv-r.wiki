@@ -6,6 +6,8 @@
 
 Integer, character, raw, double, logical, complex are the 6 types of atomic vectors. Lists are recursive, but atomic vectors are flat.
 
+***
+
 ### What makes `is.vector()` and `is.numeric()` fundamentally different to `is.list()` and `is.character()`?
 
 **Susannah:**
@@ -22,6 +24,8 @@ Although `is.vector()`'s suggests it would test if an object is a vector, it doe
 
 `is.numeric`, similarly, is `TRUE` for either integer or double vectors, but not for lists.
 
+***
+
 ### Test your knowledge of vector coercion rules by predicting the output of the following uses of `c()`:
 
 #### `c(1, FALSE)`
@@ -31,6 +35,8 @@ Although `is.vector()`'s suggests it would test if an object is a vector, it doe
 #### `c(list(1), "a")`
 
 #### `c(TRUE, 1L)`
+
+***
 
 ### Why do you need to use `unlist()` to convert a list to an atomic vector? Why doesn’t `as.vector()` work?
 
@@ -46,15 +52,33 @@ Lists are also vectors so `as.vector` will not coerce to an atomic vector, just 
 
 `as.vector` simply removes attributes, while `unlist` simplifies the list structure.
 
+***
+
 ### Why is `1 == "1"` true? Why is `-1 < FALSE` true? Why is `"one" < 2` false?
 
 **Andrew:**
 
 from the help:
 
-> If the two arguments are atomic vectors of different types, one is coerced to the type of the other, the > (decreasing) order of precedence being character, complex, numeric, integer, logical and raw.
+> If the two arguments are atomic vectors of different types, one is coerced to the type of the other, the (decreasing) order of precedence being character, complex, numeric, integer, logical and raw.
+
+***
 
 ### Why is the default missing value, `NA`, a logical vector? What’s special about logical vectors? (Hint: think about `c(FALSE, NA_character_)`.)
+
+**Jenny:**
+
+I think of logicals as the most finicky type and the most vulnerable to coercion. So if you make `NA`s logical, coercion will kick in when and if necessary and you'll eventually get to the appropriate type of `NA`.
+
+**Andrew:**
+
+as this example illustrates, using `c` with a character `NA` coerces everyting to character. Logical is a the "bottom" of the heirarchy, so it can't drag anything else up to its level.
+
+**Alathea:**
+
+Maybe because it is the least flexible data type... `c(FALSE, NA_character_)` would cause `FALSE` to change data type.
+
+***
 
 ### An early draft used this code to illustrate structure():
 
@@ -64,6 +88,14 @@ structure(1:5, comment = "my attribute")
 ```
 ### But when you print that object you don’t see the comment attribute. Why? Is the attribute missing, or is there something else special about it? (Hint: try using `help`)
 
+**Jenny:**
+
+Apparently a comment attribute is a "thing" that has been anticipated in R; I guess we are expected to use it to annotate data frames and model fits. Who knew? Anyway, according to the help, 
+
+> contrary to other attributes, the comment is not printed (by `print` or `print.default`).
+
+***
+
 ### What happens to a factor when you modify its levels?
 
 ```{r}
@@ -71,15 +103,23 @@ f1 <- factor(letters)
 levels(f1) <- rev(levels(f1))
 ```
 
+***
+
 ### What does this code do? How do f2 and f3 differ from f1?
 
 #### `f2 <- rev(factor(letters))`
 
 #### `f3 <- factor(letters, levels = rev(letters))`
 
+***
+
 ### What does `dim()` return when applied to a vector?
 
+***
+
 ### If `is.matrix(x)` is `TRUE`, what will `is.array(x)` return?
+
+***
 
 ### How would you describe the following three objects? What makes them different to `1:5`?
 
@@ -89,8 +129,14 @@ x2 <- array(1:5, c(1, 5, 1))
 x3 <- array(1:5, c(5, 1, 1))
 ```
 
+***
+
 ### What attributes does a data frame possess?
 
+***
+
 ### What does `as.matrix()` do when applied to a data frame with columns of different types?
+
+***
 
 ### Can you have a data frame with 0 rows? What about 0 columns?
