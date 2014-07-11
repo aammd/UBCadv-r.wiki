@@ -34,6 +34,8 @@ mtcars[mtcars$cyl == 4 | mtcars$cyl == 6, ]
 mtcars[mtcars$cyl %in% c(4, 6), ]
 ```
 
+***
+
 ### Why does `x <- 1:5; x[NA]` yield five missing values? Hint: why is it different from `x[NA_real_]`?
 
 **Jenny:**
@@ -43,6 +45,8 @@ mtcars[mtcars$cyl %in% c(4, 6), ]
 **Andrew:**
 
 Because `NA` is a logical vector, and therefore is recycled to the length of `x` (i.e. 5)
+
+***
 
 ### What does `upper.tri()` return? How does subsetting a matrix with it work? Do we need any additional subsetting rules to describe its behaviour?
 
@@ -58,6 +62,8 @@ It returns `TRUE` in the upper triangle of the matrix so subsetting with it retu
 
 `upper.tri()` "returns a matrix of logicals the same size of a given matrix with entries `TRUE` in the lower or upper triangle." By indexing `x` with the return value of `x[upper.tri(x)]`, we're actually seeing vector-style indexing. The matrix of logicals doesn't really stay a matrix but becomes an atomic logical vector. That is then used to index the matrix contents, also as an atomic logical vector. Which explains why the return value is an atomic vector.
 
+***
+
 ### Why does `mtcars[1:20]` return a error? How does it differ from the similar `mtcars[1:20, ]`?
 
 **Andrew:**
@@ -71,6 +77,8 @@ Don't forget data frames are lists, not matrices. Since there's no guarantee tha
 **Alathea:**
 
 Cuz you didn't tell it which columns to select.
+
+***
 
 ### Implement your own function that extracts the diagonal entries from a matrix (it should behave like `diag(x)` where `x` is a matrix).
 
@@ -114,6 +122,8 @@ andrew_diag <- function(mat){
   }
 ```
 
+***
+
 ### What does `df[is.na(df)] <- 0` do? How does it work?
 
 **Jenny:**
@@ -127,6 +137,8 @@ uses vector notation to subset a dataframe, as if it were a matrix, and replaces
 **Alathea:**
 
 It sets `NA` values to `0` by selecting those values (`is.na` generates a data frame with `TRUE` or `FALSE` depending on whether the condition is satisfied)
+
+***
 
 ### Given a linear model, e.g. `mod <- lm(mpg ~ wt, data = mtcars)`, extract the residual degrees of freedom. Extract the R squared from the model summary (`summary(mod)`)
 
@@ -157,6 +169,8 @@ mod$df.residual
 ```{r}
 (df_mod <- mod[["df.residual"]])
 ```
+
+***
 
 ### How would you randomly permute the columns of a data frame? (This is an important technique in random forests). Can you simultaneously permute the rows and columns in one step?
 
@@ -190,6 +204,8 @@ df[ , sample(ncol(df), ncol(df))]
 # although I doubt this is really happening simultaneously
 df[sample(nrow(df), nrow(df)), sample(ncol(df), ncol(df))]
 ```
+
+***
 
 ### How would you select a random sample of `m` rows from a data frame? What if the sample had to be contiguous (i.e. with an initial row, a final row, and every row in between)?
 
@@ -252,6 +268,8 @@ sample_contig_rows_2 <- function(input_df, sample_size)
   }
 }
 ```
+
+***
 
 ### How could you put the columns in a data frame in alphabetical order?
 
