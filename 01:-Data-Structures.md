@@ -28,11 +28,19 @@ Although `is.vector()`'s suggests it would test if an object is a vector, it doe
 
 #### `c(1, FALSE)`
 
+numeric `1, 0`
+
 #### `c("a", 1)`
+
+character `"a", "1"`
 
 #### `c(list(1), "a")`
 
+list `1, "a"`
+
 #### `c(TRUE, 1L)`
+
+numeric `1, 1`
 
 ***
 
@@ -111,13 +119,37 @@ f1 <- factor(letters)
 levels(f1) <- rev(levels(f1))
 ```
 
+**Susannah:**
+
+Reversing the factor levels reversed both the vector and the levels.
+
+**Jenny:**
+
+When we first create `f1`, it will print as `a b c ...` and have levels `a b c ....` The above resetting of levels will not cause an error because all the original levels appear -- they're just in a new order. However even I, veteran of many factor battles, got caught out here somewhat. I knew that the levels of `f1` would become `z y x ...` but I was surprised to see that `f1` itself now printed as `z y x ....`
+
 ***
 
 ### What does this code do? How do f2 and f3 differ from f1?
 
 #### `f2 <- rev(factor(letters))`
 
+**Jenny:**
+
+`f2` will be a factor. It will print `z x y ...` but have levels `a b c ...`.
+
+**Susannah:**
+
+Reversing the factor reversed the vector, but left the levels intact
+
 #### `f3 <- factor(letters, levels = rev(letters))`
+
+**Jenny:**
+
+`f3` will be a factor that prints `a b c ...` with levels `z y x ....`
+
+**Susannah:**
+
+reversed the levels, but not the vector
 
 ***
 
