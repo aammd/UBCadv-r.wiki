@@ -48,6 +48,12 @@ Lists are also vectors so `as.vector` will not coerce to an atomic vector, just 
 
 ### Why is `1 == "1"` true? Why is `-1 < FALSE` true? Why is `"one" < 2` false?
 
+**Andrew:**
+
+from the help:
+
+> If the two arguments are atomic vectors of different types, one is coerced to the type of the other, the > (decreasing) order of precedence being character, complex, numeric, integer, logical and raw.
+
 ### Why is the default missing value, `NA`, a logical vector? What’s special about logical vectors? (Hint: think about `c(FALSE, NA_character_)`.)
 
 ### An early draft used this code to illustrate structure():
