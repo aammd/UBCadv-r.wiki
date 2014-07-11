@@ -189,11 +189,13 @@ These are all 3D arrays with `length(dim()) = 3`
 
 ### What attributes does a data frame possess?
 
+`names` (same as `col.names`), `row.names`, `class`
+
 ***
 
 ### What does `as.matrix()` do when applied to a data frame with columns of different types?
 
-`names` (same as `col.names`), `row.names`, `class`
+Coercion into the same type following the coercion rules from this chapter.
 
 ***
 
