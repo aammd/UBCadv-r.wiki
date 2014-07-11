@@ -1,5 +1,3 @@
-# Subsetting
-
 ### Fix each of the following common data frame subsetting errors:
 
 #### `mtcars[mtcars$cyl = 4, ]`
