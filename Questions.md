@@ -1,6 +1,4 @@
-#### Use this page to ask and answer questions!
-
-***
+# Ask and answer questions!
 
 ## Data Structures
 
