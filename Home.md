@@ -47,9 +47,4 @@ x[NA]
 
 * And a bulleted list (like this one) just by prefixing each item in your list with one asterisk: `* item 1 ; * item 2`
 * A numbered list is create by prefixing the items with any number: `1. item 1 ; 2. item 2` or `1. item 1 ; 1. item 2`.  The numbers will automatically be put in the correct sequence, but sometimes markdown can't figure out that you are still creating a list if there are too many carriage returns or code chunks between list items.  In that case, your numbering will just be screwed up no matter what.
-
-1. item 1
-2. item 2
-3. item 3
-
 * And more about this can be found [here](https://guides.github.com/features/mastering-markdown/)
