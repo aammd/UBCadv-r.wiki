@@ -155,9 +155,13 @@ reversed the levels, but not the vector
 
 ### What does `dim()` return when applied to a vector?
 
+`NULL`
+
 ***
 
 ### If `is.matrix(x)` is `TRUE`, what will `is.array(x)` return?
+
+`TRUE` because a matrix is an array
 
 ***
 
@@ -169,6 +173,18 @@ x2 <- array(1:5, c(1, 5, 1))
 x3 <- array(1:5, c(5, 1, 1))
 ```
 
+**Andrew:**
+
+These are all 3D arrays with `length(dim()) = 3`
+
+**Jenny:**
+
+`x1`, `x2`, and `x3` are all multi-dimensional (three-dimensional, actually) arrays, whereas `1:5` is an atomic vector. Granted, they each have only one dimension whose extent is greater than one, but that is still a totally different beast from an atomic vector. I think of them like so: `x1` has 1 row, 1 column and 5 slices. `x2` has 1 row, 5 columns and 1 slice. `x3` has 5 rows, 1 column and 1 slice.
+
+**Susannah:**
+
+`x1` is 1 row by 1 column by 5 deep `x2` is 1 row by 5 columns by 1 deep `x3` is 5 rows by 1 column by 1 deep They are different from `1:5` because of their dimensionality.
+
 ***
 
 ### What attributes does a data frame possess?
@@ -177,6 +193,10 @@ x3 <- array(1:5, c(5, 1, 1))
 
 ### What does `as.matrix()` do when applied to a data frame with columns of different types?
 
+`names` (same as `col.names`), `row.names`, `class`
+
 ***
 
 ### Can you have a data frame with 0 rows? What about 0 columns?
+
+Yes, you can have a completely empty data frame.
