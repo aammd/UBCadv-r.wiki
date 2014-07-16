@@ -24,3 +24,36 @@ funs <- Filter(is.function, objs)
 ***
 
 ### When does printing a function not show what environment it was created in?
+
+***
+
+### What does the following code return? Why? What does each of the three c’s mean?
+
+```
+c <- 10
+c(c = c)
+```
+
+***
+
+### What are the four principles that govern how R looks for values?
+
+***
+
+### What does the following function return? Make a prediction before running the code yourself.
+
+```
+f <- function(x) {
+  f <- function(x) {
+    f <- function(x) {
+      x ^ 2
+    }
+    f(x) + 1
+  }
+  f(x) * 2
+}
+f(10)
+```
+
+***
+
