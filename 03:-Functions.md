@@ -56,9 +56,15 @@ names(prims)
 
 ### What are the three important components of a function?
 
+`formals()`: the arguments
+`body()`: the function content
+`environment()`: the environment where the variables are stored
+
 ***
 
 ### When does printing a function not show what environment it was created in?
+
+If the function has a custom print method, or if it is a primitive function.
 
 ***
 
@@ -69,9 +75,13 @@ c <- 10
 c(c = c)
 ```
 
+The first `c()` runs the combine function to create a vector with an item named `c` with value 10
+
 ***
 
 ### What are the four principles that govern how R looks for values?
+
+name masking, functions vs. variables, a fresh start, dynamic lookup
 
 ***
 
@@ -90,15 +100,25 @@ f <- function(x) {
 f(10)
 ```
 
+**Alathea:**
+
+The function will go down to the lowest level and find `x ^ 2` so `f(x) <- 100`. Next, R will arrive at the command `f(x) + 1` and get `100 + 1 = 101` and finally multiply by two to get `202`
+
 ***
 
 ### Clarify the following list of odd function calls:
 
 #### `x <- sample(replace = TRUE, 20, x = c(1:10, NA))`
 
+`x <- sample(c(1:10, NA), 20, replace = TRUE)`
+
 #### `y <- runif(min = 0, max = 1, 20)`
 
+`y <- runif(20, 0, 1)`
+
 #### `cor(m = "k", y = y, u = "p", x = x)`
+
+`cor(x, y, use = "pairwise", method = "kendall")`
 
 ***
 
@@ -131,13 +151,41 @@ f2()
 
 ### What are valid names for user created infix functions?
 
+Anything surrounded in `%%` e.g. `%my_function%`
+
 ***
 
 ### Create an infix xor() operator.
 
+**Alathea:**
+
+`%xor%` <- function(x, y)
+{
+  xor(x, y)
+}
+
 ***
 
 ### Create infix versions of the set functions intersect(), union(), and setdiff().
+
+**Alathea:**
+
+```
+`%=%` <- function(x, y)
+{
+  intersect(x, y)
+}
+
+`%+%` <- function(x, y)
+{
+  union(x, y)
+}
+
+`%-%` <- function(x, y)
+{
+  setdiff(x, y)
+}
+```
 
 ***
 
@@ -151,9 +199,27 @@ f2()
 
 ### What function undoes the action of `library()`? How do you save and restore the values of `options()` and `par()`?
 
+**Alathea:**
+
+`detach` will remove the library.
+
+`options()` and `par()` work the same weird way as `setwd()`.  You can save them while also changing them.  So `old <- options(newopts)` will actually save the old options while also setting the new ones.
+
 ***
 
 ### Write a function that opens a graphics device, runs the supplied code, and closes the graphics device (always, regardless of whether or not the plotting code worked).
+
+**Alathea:**
+
+```
+plotter <- function()
+{
+  x <- seq(1:10)
+  y <- runif(10)
+  plot(x, y)
+  on.exit(dev.off())
+}
+```
 
 ***
 
