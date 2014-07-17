@@ -1,5 +1,7 @@
 ### What function allows you to tell if an object is a function? What function allows you to tell if a function is a primitive function?
 
+`is.function`, `is.primitive`
+
 ***
 
 ### This code makes a list of all functions in the base package.
@@ -13,7 +15,27 @@ funs <- Filter(is.function, objs)
 
 #### Which base function has the most arguments?
 
+**Alathea**
+
+```
+require(plyr)
+# create a vector of lengths
+arg_length <- laply(funs, function(x)(length(formals(x))))
+
+# find the max
+max_args <- which(arg_length == max(arg_length))
+
+# get the name of the function
+names(funs[max_args])
+```
+
+The function is `scan()`
+
+***
+
 #### How many base functions have no arguments? What’s special about those functions.
+
+***
 
 #### How could you adapt the code to find all primitive functions?
 
