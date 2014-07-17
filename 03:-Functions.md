@@ -15,7 +15,7 @@ funs <- Filter(is.function, objs)
 
 #### Which base function has the most arguments?
 
-**Alathea**
+**Alathea:**
 
 The arguments can be obtained using the function `formals`.
 
@@ -35,7 +35,7 @@ The function is `scan()`
 
 #### How many base functions have no arguments? What’s special about those functions.
 
-**Alathea**
+**Alathea:**
 
 Continuing from the code above:
 
@@ -45,7 +45,7 @@ length(which(arg_length == 0))
 
 #### How could you adapt the code to find all primitive functions?
 
-**Alathea**
+**Alathea:**
 
 ```
 prims <- Filter(is.primitive, objs)
