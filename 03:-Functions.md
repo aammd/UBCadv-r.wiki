@@ -17,6 +17,8 @@ funs <- Filter(is.function, objs)
 
 **Alathea**
 
+The arguments can be obtained using the function `formals`.
+
 ```
 require(plyr)
 # create a vector of lengths
@@ -31,13 +33,24 @@ names(funs[max_args])
 
 The function is `scan()`
 
-***
-
 #### How many base functions have no arguments? What’s special about those functions.
 
-***
+**Alathea**
+
+Continuing from the code above:
+
+```
+length(which(arg_length == 0))
+```
 
 #### How could you adapt the code to find all primitive functions?
+
+**Alathea**
+
+```
+prims <- Filter(is.primitive, objs)
+names(prims)
+```
 
 ***
 
