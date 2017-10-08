@@ -68,6 +68,12 @@ from the help:
 
 > If the two arguments are atomic vectors of different types, one is coerced to the type of the other, the (decreasing) order of precedence being character, complex, numeric, integer, logical and raw.
 
+**Hieu:**
+
+-`1 == "1"`: 1 will get coerced into char "1" since the more flexible type here is character. Hence "1" == "1" is true.
+- `-1 < FALSE`: FALSE will get coerced into int 0 since the more flexible type here is integer. Hence -1 < 0 is true.
+- `"one" < 2`: 2 will get coerced into char "2" since the more flexible type here is character. Hence "one" < "2" is false.
+
 ***
 
 ### Why is the default missing value, `NA`, a logical vector? What’s special about logical vectors? (Hint: think about `c(FALSE, NA_character_)`.)
