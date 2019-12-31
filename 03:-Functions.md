@@ -22,10 +22,10 @@ The arguments can be obtained using the function `formals`.
 ```
 require(plyr)
 # create a vector of lengths
-arg_length <- laply(funs, function(x)(length(formals(x))))
+arg_length <- lapply(funs, function(x)(length(formals(x))))
 
 # find the max
-max_args <- which(arg_length == max(arg_length))
+max_args <- which(arg_length == max(unlist((arg_length)))
 
 # get the name of the function
 names(funs[max_args])
